@@ -1,0 +1,4 @@
+component Repro
+  state xs = [1, 2, 3]
+  view
+    text `${xs.reduce((a, b) => a + b, 0)}`

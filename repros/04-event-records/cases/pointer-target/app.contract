@@ -1,0 +1,8 @@
+component Repro
+  state t = ""
+  action down(e: PointerEvent)
+    t = e.target
+  view
+    column testId="box" pointerdown=down
+      button "Chip" id="chip"
+      text t testId="out"

@@ -1,0 +1,8 @@
+atom mention prefix="@"
+
+component Repro
+  state draft = "*word* for @ada\n# not a heading"
+  action edit(v: string)
+    draft = v
+  view
+    textarea value=draft input=edit markup="markdown" atoms="mention" aria-label="Message" testId="field"

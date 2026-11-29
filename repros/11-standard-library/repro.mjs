@@ -1,0 +1,21 @@
+import { finish, refusal } from './harness.mjs';
+
+const control = refusal('control: formats and string methods Contract has today', 'control');
+if (!control.ok) throw new Error('the control case should build');
+refusal("formatNumber with its currency code from state", 'format-currency-expr');
+refusal("formatNumber with its digits from state", 'format-digits-expr');
+refusal("toFixed with its digits from state", 'tofixed-expr');
+refusal("toPrecision", 'toprecision');
+refusal("formatNumber with a unit (Intl.NumberFormat style unit)", 'format-unit');
+refusal("formatNumber in a locale of its own", 'format-locale');
+refusal("formatDate with a weekday name (Intl.DateTimeFormat weekday)", 'format-weekday');
+refusal("String.normalize (to fold accents)", 'normalize');
+refusal("localeCompare / a collator (accent-insensitive match)", 'locale-compare');
+refusal("a Unicode category test (\\p{L})", 'unicode-class');
+refusal("indexOf with a start offset", 'indexof-from');
+refusal("sqrt", 'sqrt');
+refusal("cbrt", 'cbrt');
+refusal("atan2", 'atan2');
+refusal("a recursive shape (an item holding its children)", 'recursive-shape');
+refusal("a fold over a list (reduce)", 'fold');
+finish();

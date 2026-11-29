@@ -1,0 +1,15 @@
+component Repro
+  state cancels = 0
+  state closes = 0
+  action refuse
+    cancels = cancels + 1
+    preventDefault()
+  action closed
+    closes = closes + 1
+  view
+    column
+      button "Open" testId="open" command="show-modal" commandfor="d"
+      text `cancel ${cancels} close ${closes}` testId="status"
+      dialog id="d" testId="d" cancel=refuse close=closed aria-label="Keep open"
+        text "Escape should not close me"
+        button "Inside" testId="inside"

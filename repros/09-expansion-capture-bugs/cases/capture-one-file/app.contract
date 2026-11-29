@@ -1,0 +1,18 @@
+component Repro
+  state count = 0
+  action next(n: number)
+    count = n
+  view
+    column
+      Stepper(value=count, onChange=next)
+      text `${count}`
+
+component Stepper
+  props
+    value: number
+    onChange: action
+  action bump
+    let next = value + 1
+    onChange(next)
+  view
+    button "Step" press=bump

@@ -1,0 +1,12 @@
+component Repro
+  state s = "Café"
+  state x = 8
+  state n = 2
+  state code = "USD"
+  view
+    column
+      text formatNumber(1.5, "currency", "EUR")
+      text formatNumber(1.5, "decimal", 2)
+      text s.toLowerCase()
+      text `${(1.5).toFixed(2)}`
+      text `${s.indexOf("f")}`

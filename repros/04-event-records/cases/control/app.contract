@@ -1,0 +1,13 @@
+component Repro
+  state seen = ""
+  action k(name: string, e: KeyboardEvent)
+    seen = `${e.key} ${e.code} ${e.shiftKey} ${e.repeat} ${e.isComposing}`
+  action p(e: MouseEvent)
+    seen = `${e.clientX} ${e.altKey}`
+  action m(e: PointerEvent)
+    seen = `${e.pointerType} ${e.buttons}`
+  view
+    column pointermove=m
+      input id="f" value="" key=k
+      button "B" press=p
+      text seen

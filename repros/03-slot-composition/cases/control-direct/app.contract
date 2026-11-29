@@ -1,0 +1,27 @@
+component Repro
+  view
+    ToggleGroup(label="Formatting")
+
+component ToggleGroup
+  props
+    label: string
+  state pressed = ""
+  action pick(v: string)
+    pressed = v
+  provide
+    groupPressed = pressed
+    groupPick = pick
+  view
+    row role="group" aria-label=label
+      Toggle(value="bold", label="Bold")
+      Toggle(value="italic", label="Italic")
+
+component Toggle
+  props
+    value: string
+    label: string
+  inject
+    groupPressed: string
+    groupPick: action
+  view
+    button label aria-pressed=(groupPressed == value) press=groupPick(value)

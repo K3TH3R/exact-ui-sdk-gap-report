@@ -1,0 +1,18 @@
+component Repro
+  state text = "hello @wor"
+  state outInput = ""
+  state outArea = ""
+  action edit(v: string)
+    text = v
+  action measure
+    let a = rangeFrame("one", 6, 6)
+    let b = rangeFrame("many", 6, 6)
+    outInput = a.unavailable ? "unavailable" : `${a.x},${a.y}`
+    outArea = b.unavailable ? "unavailable" : `${b.x},${b.y}`
+  view
+    column gap=8
+      input id="one" testId="one" value=text input=edit
+      textarea id="many" testId="many" value=text input=edit
+      button "Measure" testId="measure" press=measure
+      text outInput testId="out-input"
+      text outArea testId="out-area"

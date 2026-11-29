@@ -1,0 +1,26 @@
+component Repro
+  state v = 1
+  action set(n: number)
+    v = n
+  view
+    column
+      Panel(value=v + 1, extra=false, onChange=set)
+      Panel(value=v + 2, extra=false, onChange=set)
+      Panel(value=v + 3, extra=false, onChange=set)
+      Panel(value=v + 4, extra=false, onChange=set)
+component Panel
+  props
+    value: number
+    extra: bool
+    onChange: action
+  view
+    column
+      text `${value}`
+      if extra
+        column
+          text `${(value * 3 + 7) % 11} / ${value * value - 4}`
+          button "Add one" press=onChange(value + 1)
+          button "Add ten" press=onChange(value + 10)
+          button "Double" press=onChange(value * 2)
+          text (value > 100 ? "big" : value > 10 ? "medium" : "small")
+          text `${floor(value / 7)} r ${value % 7}`

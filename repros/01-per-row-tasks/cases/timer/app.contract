@@ -1,0 +1,17 @@
+component Repro
+  state people = ["Ada", "Grace"]
+  view
+    column
+      for p in people key=p
+        Avatar(name=p)
+
+component Avatar
+  props
+    name: string
+  state showFallback = false
+  action reveal
+    showFallback = true
+  task delay mount
+    after(600, reveal)
+  view
+    text (showFallback ? name : "")

@@ -1,0 +1,8 @@
+component Repro
+  state w = ""
+  action loaded(e: string)
+    w = e
+  view
+    column
+      image "assets/x.png" testId="img" load=loaded
+      text w testId="out"

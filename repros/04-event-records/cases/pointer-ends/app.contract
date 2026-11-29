@@ -1,0 +1,13 @@
+component Repro
+  state log = ""
+  action down(e: PointerEvent)
+    log = log + "down;"
+  action up(e: PointerEvent)
+    log = log + "up;"
+  action cancel(e: PointerEvent)
+    log = log + `cancel(buttons=${e.buttons},type=${e.pointerType});`
+  view
+    column
+      column testId="pad" width=200 height=200 pointerdown=down pointerup=up pointercancel=cancel
+        text "pad"
+      text log testId="log"

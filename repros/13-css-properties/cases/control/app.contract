@@ -1,0 +1,10 @@
+component Repro
+  state open = false
+  view
+    column
+      text "x" padding-left=8
+      button "Open" popovertarget="p"
+      column id="p" popover="auto" position-area="bottom span-right"
+        text "In popover"
+      column translate="0 calc(50% + 10px)" --gap="1px"
+        text "y" opacity=(open ? 1 : 0) transition="opacity 200ms"

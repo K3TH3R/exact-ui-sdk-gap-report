@@ -1,0 +1,5 @@
+component Repro
+  state types = "image/png"
+  view
+    column
+      input type="file" accept=types aria-label="Picture"

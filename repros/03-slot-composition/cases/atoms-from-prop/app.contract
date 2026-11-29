@@ -1,0 +1,10 @@
+use TokenField from "tokenlib"
+
+atom mention prefix="@"
+
+component Repro
+  state draft = "hi @ada"
+  action edit(v: string)
+    draft = v
+  view
+    TokenField(value=draft, kinds="mention", onEdit=edit)

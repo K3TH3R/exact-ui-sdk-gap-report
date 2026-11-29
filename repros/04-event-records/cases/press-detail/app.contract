@@ -1,0 +1,6 @@
+component Repro
+  state n = 0
+  action p(e: MouseEvent)
+    n = e.detail
+  view
+    button "B" press=p

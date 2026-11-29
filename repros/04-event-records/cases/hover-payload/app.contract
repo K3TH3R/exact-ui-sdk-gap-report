@@ -1,0 +1,6 @@
+component Repro
+  state kind = ""
+  action h(over: bool, e: PointerEvent)
+    kind = e.pointerType
+  view
+    button "B" hover=h

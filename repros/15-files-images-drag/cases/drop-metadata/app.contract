@@ -1,0 +1,7 @@
+component Repro
+  state seen = ""
+  action dropped(e: DragEvent)
+    seen = match e.files.at(0) { case some(f) => f.name, case none => "" }
+  view
+    column drop=dropped
+      text seen

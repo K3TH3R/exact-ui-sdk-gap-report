@@ -1,0 +1,3 @@
+component Repro
+  view
+    button "Select all" role="checkbox" aria-checked="mixed"

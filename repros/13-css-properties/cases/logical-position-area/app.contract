@@ -1,0 +1,6 @@
+component Repro
+  view
+    column
+      button "Open" popovertarget="p"
+      column id="p" popover="auto" position-area="block-end span-inline-end"
+        text "In popover"

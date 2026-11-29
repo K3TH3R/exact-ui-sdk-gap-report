@@ -1,0 +1,5 @@
+component Repro
+  view
+    column role="treegrid" aria-label="Spans" aria-rowcount=500
+      row role="row" aria-rowindex=40
+        text "span" role="gridcell"

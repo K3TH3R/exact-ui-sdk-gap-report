@@ -1,0 +1,7 @@
+component Repro
+  state from = ""
+  action k(name: string, e: KeyboardEvent)
+    from = e.target
+  view
+    column key=k
+      input id="f" value=""

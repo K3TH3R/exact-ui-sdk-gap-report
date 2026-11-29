@@ -1,0 +1,15 @@
+component Repro
+  state q = "apple"
+  state seen = ""
+  action typed(text: string)
+    seen = text
+  action revert
+    q = "apple"
+  action keyed(e: string)
+    if e == "Escape"
+      q = "apple"
+  view
+    column
+      input value=q input=typed key=keyed testId="field" aria-label="Fruit"
+      button "Revert" testId="revert" press=revert
+      text `q=${q} seen=${seen}` testId="status"

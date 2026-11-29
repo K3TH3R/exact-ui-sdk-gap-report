@@ -1,0 +1,7 @@
+component Repro
+  view
+    column
+      text "40" role="slider" aria-label="Volume" aria-orientation="vertical" aria-valuenow=40 aria-valuemin=0 aria-valuemax=100 tabindex=0 testId="vol"
+      column role="feed" aria-label="Events" aria-busy=true testId="feed"
+        column role="article" aria-label="One"
+          text "One"

@@ -1,0 +1,6 @@
+component Repro
+  state caps = false
+  action k(name: string, e: KeyboardEvent)
+    caps = e.getModifierState("CapsLock")
+  view
+    input id="f" value="" key=k

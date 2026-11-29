@@ -1,0 +1,6 @@
+component Repro
+  state kind = ""
+  action p(e: MouseEvent)
+    kind = e.pointerType
+  view
+    button "B" press=p

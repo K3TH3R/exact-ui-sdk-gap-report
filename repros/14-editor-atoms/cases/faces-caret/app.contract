@@ -1,0 +1,12 @@
+atom mention prefix="@"
+
+component Repro
+  state draft = "hi @ada there"
+  state faces: AtomFace[] = []
+  action edit(v: string)
+    draft = v
+    faces = [AtomFace(source="@ada", label="Ada", icon="", title="Ada", color="", backgroundColor="", direction="", ariaLabel="")]
+  view
+    column
+      textarea value=draft input=edit markup="markdown" atoms="mention" atomFaces=faces testId="field"
+      text draft testId="out"

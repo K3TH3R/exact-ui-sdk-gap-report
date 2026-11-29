@@ -1,0 +1,7 @@
+shape Node
+  label: string
+  children: Node[]
+
+component Repro
+  view
+    text "tree"

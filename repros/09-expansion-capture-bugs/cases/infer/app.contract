@@ -1,0 +1,27 @@
+component Repro
+  view
+    Screen(name="a")
+
+component Screen
+  props
+    name: string
+  state page = 0
+  action rotated(n: number)
+    page = n
+  view
+    column
+      Ticker(page=page, onRotate=rotated)
+      text `${page}`
+
+component Ticker
+  props
+    page: number
+    onRotate: action
+  state running = true
+  action tick
+    if page < 3
+      onRotate(page + 1)
+  task clock when running
+    every(frame, tick)
+  view
+    text "ticking"

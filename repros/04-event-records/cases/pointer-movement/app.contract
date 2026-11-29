@@ -1,0 +1,7 @@
+component Repro
+  state dx = 0.0
+  action moved(e: PointerEvent)
+    dx = dx + e.movementX
+  view
+    column width=200 height=200 pointermove=moved
+      text `${dx}`

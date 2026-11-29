@@ -1,0 +1,6 @@
+component Repro
+  view
+    column
+      link href="#help" testId="help-link"
+        text "Help"
+      text "Help section" id="help" testId="help"

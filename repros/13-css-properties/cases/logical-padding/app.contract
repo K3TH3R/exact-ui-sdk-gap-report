@@ -1,0 +1,4 @@
+component Repro
+  view
+    column
+      text "x" padding-inline-start=8

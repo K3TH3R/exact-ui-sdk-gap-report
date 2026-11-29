@@ -1,0 +1,16 @@
+component Repro
+  view
+    column
+      Row(label="a")
+      Row(label="b")
+
+component Row
+  props
+    label: string
+  state ticks = 0
+  action tick
+    ticks = ticks + 1
+  task clock mount
+    every(frame, tick)
+  view
+    text `${label} ${ticks}`

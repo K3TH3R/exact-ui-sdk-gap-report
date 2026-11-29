@@ -1,0 +1,11 @@
+component Repro
+  state seen = "unread"
+  action read
+    seen = match scrollMetrics("sc") { case some(m) => `${m.scrollHeight}/${m.clientHeight}`, case none => "none" }
+  view
+    column
+      button "Read" testId="read" press=read
+      text seen testId="out"
+      scroll id="sc" testId="sc" height=100
+        for n in range(50) key=`r${n}`
+          text `Row ${n}`

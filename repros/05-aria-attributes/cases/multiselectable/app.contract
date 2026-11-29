@@ -1,0 +1,4 @@
+component Repro
+  view
+    column role="listbox" aria-label="Fruits" aria-multiselectable=true
+      text "Apple" role="option" aria-selected=true

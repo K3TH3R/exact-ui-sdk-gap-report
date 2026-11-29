@@ -1,0 +1,19 @@
+component Repro
+  state rows = ["a", "b"]
+  state selected = "a"
+  view
+    column
+      for r in rows key=r
+        Item(id=r, selected=selected)
+
+component Item
+  props
+    id: string
+    selected: string
+  state tabStop = false
+  action sync
+    tabStop = selected == id
+  task follow key=selected
+    change(sync)
+  view
+    text id tabindex=(tabStop ? 0 : -1)

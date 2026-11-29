@@ -1,0 +1,9 @@
+component Repro
+  action go
+    focus("far")
+  view
+    column
+      button "Focus far" testId="go" press=go
+      column height=3000
+        text "spacer"
+      button "Far" id="far" testId="far"

@@ -1,0 +1,11 @@
+component Repro
+  state picked = 0
+  action pick(n: number)
+    picked = n
+  view
+    column
+      row role="radiogroup" aria-label="View"
+        button "One" role="radio" id="r0" testId="r0" aria-checked=(picked == 0) press=pick(0)
+        button "Two" role="radio" id="r1" testId="r1" aria-checked=(picked == 1) press=pick(1)
+        button "Three" role="radio" id="r2" testId="r2" aria-checked=(picked == 2) press=pick(2)
+      text `${picked}` testId="picked"

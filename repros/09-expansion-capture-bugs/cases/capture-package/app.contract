@@ -1,0 +1,10 @@
+use Stepper from "steplib"
+
+component Repro
+  state count = 0
+  action next(n: number)
+    count = n
+  view
+    column
+      Stepper(value=count, onChange=next)
+      text `${count}` testId="out"

@@ -1,0 +1,11 @@
+component Repro
+  state seen = "nothing yet"
+  action left(e: FocusEvent)
+    seen = e.relatedTarget == some("") ? "relatedTarget is some(\"\")" : "other"
+  view
+    column
+      column focusout=left
+        input id="inside" testId="inside" value=""
+        button "Inside, no id" testId="inside-noid"
+      button "Outside, no id" testId="outside-noid"
+      text seen testId="seen"

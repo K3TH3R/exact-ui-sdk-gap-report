@@ -1,0 +1,13 @@
+component Repro
+  state shown = false
+  state inner = 0
+  action outerSized(w: number, h: number)
+    shown = true
+  action innerSized(w: number, h: number)
+    inner = w
+  view
+    column resize=outerSized testId="outer" padding=8
+      text "Outer"
+      if shown
+        column resize=innerSized testId="inner"
+          text `inner ${inner}`

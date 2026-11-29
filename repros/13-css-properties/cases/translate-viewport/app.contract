@@ -1,0 +1,5 @@
+component Repro
+  view
+    column
+      column translate="0 50vh"
+        text "x"

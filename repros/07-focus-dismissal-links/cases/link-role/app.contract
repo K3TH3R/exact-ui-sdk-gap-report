@@ -1,0 +1,9 @@
+component Repro
+  state on = false
+  action flip
+    on = not on
+  view
+    column
+      button "Toggle" testId="flip" press=flip
+      link id="docs" testId="docs" href=(on ? "/docs" : "") role="link" aria-disabled=(not on)
+        text "Docs"

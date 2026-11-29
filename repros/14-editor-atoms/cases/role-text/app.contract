@@ -1,0 +1,8 @@
+atom mention prefix="@" role="text"
+
+component Repro
+  state body = "Hi @ada"
+  action edit(v: string)
+    body = v
+  view
+    textarea value=body input=edit markup="markdown" aria-label="Message" atoms="mention"

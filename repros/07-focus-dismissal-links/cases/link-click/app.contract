@@ -1,0 +1,10 @@
+component Repro
+  state presses = 0
+  action pressed
+    presses = presses + 1
+  view
+    column gap=8
+      column testId="menu" press=pressed padding=8
+        link href="#docs" testId="docs"
+          text "Docs"
+      text `${presses}` testId="presses"

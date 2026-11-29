@@ -1,0 +1,6 @@
+component Repro
+  state q = ""
+  action edit(v: string)
+    q = v
+  view
+    input value=q input=edit role="combobox" aria-label="Fruit" aria-expanded=false aria-autocomplete="list"

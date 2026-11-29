@@ -1,0 +1,18 @@
+component Repro
+  state n = 3
+  state count = 0
+  state out = 0
+  action bigList
+    n = 100000
+  action bigAction
+    out = range(100000).length
+  action bump
+    count = count + 1
+  view
+    column
+      button "Trap in action" testId="trap-action" press=bigAction
+      button "Trap in for subject" testId="trap-for" press=bigList
+      button "Bump" testId="bump" press=bump
+      text `count ${count} out ${out} n ${n}` testId="status"
+      for i in range(n) key=i
+        text `row ${i}`

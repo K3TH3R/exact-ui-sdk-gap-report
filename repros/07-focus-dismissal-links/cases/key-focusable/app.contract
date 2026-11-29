@@ -1,0 +1,9 @@
+component Repro
+  state keys = 0
+  action k(key: string)
+    keys = keys + 1
+  view
+    column gap=8
+      column testId="sel" key=k tabindex=-1 width="3rem" height="3rem"
+        text "selection"
+      text `${keys}` testId="keys"

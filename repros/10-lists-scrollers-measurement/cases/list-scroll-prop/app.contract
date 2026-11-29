@@ -1,0 +1,15 @@
+component Repro
+  view
+    Picker(listId="rows")
+
+component Picker
+  props
+    listId: string
+  action jump
+    scrollIntoView(listId, "r50")
+  view
+    column
+      button "Jump" testId="jump" press=jump
+      list virtualized=true id="rows" height=200 estimated-item-height=20
+        for r in ["r1", "r50"] key=r
+          text r

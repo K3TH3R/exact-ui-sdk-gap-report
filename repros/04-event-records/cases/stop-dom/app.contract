@@ -1,0 +1,11 @@
+component Repro
+  state outer = 0
+  action inner(name: string)
+    stopPropagation()
+  action heard(name: string)
+    outer = outer + 1
+  view
+    column key=heard
+      column key=inner
+        button "Target" testId="target"
+      text `${outer}` testId="outer"

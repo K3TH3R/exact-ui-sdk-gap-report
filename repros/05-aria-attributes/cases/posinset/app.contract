@@ -1,0 +1,4 @@
+component Repro
+  view
+    column role="listbox" aria-label="Fruits"
+      text "Apple" role="option" aria-selected=false aria-posinset=5 aria-setsize=100

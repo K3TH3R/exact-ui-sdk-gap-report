@@ -1,0 +1,19 @@
+component Repro
+  state n = 25000
+  view
+    Counter(n=n)
+
+component Counter
+  props
+    n: number
+  state out = 0
+  derive total = range(n).filter(i => i % 3 == 0).length
+  action once
+    out = total
+  action thrice
+    out = total + total + total
+  view
+    column
+      button "Read once" testId="once" press=once
+      button "Read three times" testId="thrice" press=thrice
+      text `${out}` testId="out"

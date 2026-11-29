@@ -1,0 +1,5 @@
+component Repro
+  view
+    column
+      column hidden="until-found" id="panel"
+        text "Closed content"

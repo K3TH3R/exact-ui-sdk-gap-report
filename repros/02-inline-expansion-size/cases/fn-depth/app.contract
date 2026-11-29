@@ -1,0 +1,13 @@
+fn f0(x: number): number = x * 2 + 1
+fn f1(x: number): number = f0(x) + f0(x + 1) + f0(x + 2)
+fn f2(x: number): number = f1(x) + f1(x + 1) + f1(x + 2)
+fn f3(x: number): number = f2(x) + f2(x + 1) + f2(x + 2)
+fn f4(x: number): number = f3(x) + f3(x + 1) + f3(x + 2)
+fn f5(x: number): number = f4(x) + f4(x + 1) + f4(x + 2)
+fn f6(x: number): number = f5(x) + f5(x + 1) + f5(x + 2)
+fn f7(x: number): number = f6(x) + f6(x + 1) + f6(x + 2)
+fn f8(x: number): number = f7(x) + f7(x + 1) + f7(x + 2)
+component Repro
+  state n = 1
+  view
+    text `${f8(n)}`

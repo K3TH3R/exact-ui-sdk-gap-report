@@ -1,0 +1,6 @@
+component Repro
+  state seen = false
+  action k(name: string, e: KeyboardEvent)
+    seen = e.defaultPrevented
+  view
+    button "B" key=k

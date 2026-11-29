@@ -1,0 +1,20 @@
+component Repro
+  state outerOver = false
+  state outerDrops = 0
+  state innerDrops = 0
+  action oEnter
+    outerOver = true
+  action oLeave
+    outerOver = false
+  action oDrop
+    outerOver = false
+    outerDrops = outerDrops + 1
+  action iDrop
+    innerDrops = innerDrops + 1
+  view
+    column gap=8
+      column testId="outer" id="outer" dragenter=oEnter dragleave=oLeave drop=oDrop padding=40
+        column testId="inner" id="inner" drop=iDrop padding=20
+          text "inner zone"
+      text (outerOver ? "over" : "idle") testId="out"
+      text "outside every drop node" testId="outside" id="outside"

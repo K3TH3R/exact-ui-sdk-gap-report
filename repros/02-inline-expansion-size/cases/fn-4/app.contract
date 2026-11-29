@@ -1,0 +1,10 @@
+fn score(a: number, b: number): number = (a * 3 + b * 7 - (a - b) * (a + b) + (a > b ? a * a : b * b) + (a % 7) * (b % 11) + floor(a / (b + 1))) * 2 + (a + b > 10 ? a - b : b - a)
+component Repro
+  state x = 3
+  state y = 5
+  view
+    column
+      text `${score(x, y)}`
+      text `${score(y, x)}`
+      text `${score(x * y, x)}`
+      text `${score(x - y, y)}`

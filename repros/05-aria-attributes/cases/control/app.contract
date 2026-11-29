@@ -1,0 +1,8 @@
+component Repro
+  state on = false
+  view
+    column role="listbox" aria-label="Fruits"
+      text "Apple" role="option" aria-selected=true
+      button "Bold" aria-pressed="mixed"
+      column role="region" aria-label="Featured" aria-describedby="note"
+        text "Slide 1" id="note"

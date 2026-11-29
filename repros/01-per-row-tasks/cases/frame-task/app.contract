@@ -1,0 +1,17 @@
+component Repro
+  state items = ["a", "b"]
+  view
+    column
+      for item in items key=item
+        Row(label=item)
+
+component Row
+  props
+    label: string
+  state ticks = 0
+  action tick
+    ticks = ticks + 1
+  task clock mount
+    every(frame, tick)
+  view
+    text label

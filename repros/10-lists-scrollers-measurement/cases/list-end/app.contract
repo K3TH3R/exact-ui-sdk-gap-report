@@ -1,0 +1,12 @@
+component Repro
+  state kept = ""
+  action jump
+    kept = "row-1000"
+    focus("row-1000")
+  view
+    column
+      button "Jump to end" testId="jump" press=jump
+      list id="rows" testId="rows" virtualized=true height=320 estimated-item-height=40 keep-mounted=[kept]
+        for n in range(1000) key=`row-${n + 1}`
+          row id=`row-${n + 1}` testId=`row-${n + 1}` tabindex=-1 padding=4
+            text `Row ${n + 1}`

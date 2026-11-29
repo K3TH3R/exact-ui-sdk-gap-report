@@ -1,0 +1,22 @@
+component Repro
+  state total = 0
+  state log = ""
+  action apply(n: number)
+    total = (total * 3 + n * 7) % 1000
+    log = total > 500 ? `${log} high ${total}` : `${log} low ${total}`
+    total = total + (n > 10 ? n - 10 : 10 - n)
+  action caller1
+    apply(1)
+  action caller2
+    apply(2)
+  action caller3
+    apply(3)
+  action caller4
+    apply(4)
+  view
+    column
+      button "Run 1" press=caller1
+      button "Run 2" press=caller2
+      button "Run 3" press=caller3
+      button "Run 4" press=caller4
+      text log

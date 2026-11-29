@@ -1,0 +1,64 @@
+import { finish, launch, refusal, report } from './harness.mjs';
+
+const q = (id) => `document.querySelector('[data-testid=${JSON.stringify(id)}]')`;
+
+{
+  const s = await launch('focus-scroll');
+  await s.tap('go');
+  await s.settle();
+  report('focus("far") on a button 3000px below: [focused, page scrollTop] (no way to ask for preventScroll)', [await s.focused(), await s.js('document.scrollingElement.scrollTop')], ['far', 0]);
+  await s.close();
+}
+{
+  const s = await launch('focusout-idless');
+  await s.js(`${q('inside')}.focus()`); await s.settle();
+  await s.js(`${q('inside-noid')}.focus()`); await s.settle();
+  const toInside = await s.js(`${q('seen')}.textContent`);
+  await s.js(`${q('inside')}.focus()`); await s.settle();
+  await s.js(`${q('outside-noid')}.focus()`); await s.settle();
+  const toOutside = await s.js(`${q('seen')}.textContent`);
+  console.log(`\n  focusout relatedTarget, focus moved to an id-less button inside: ${toInside}; to an id-less button outside: ${toOutside}`);
+  report('focusout can tell focus that stayed inside from focus that left', toInside !== toOutside, true);
+  await s.close();
+}
+{
+  const s = await launch('radio-shift');
+  await s.js(`${q('r0')}.focus()`); await s.settle();
+  await s.type('r0', { key: 'Shift+ArrowRight' }); await s.settle();
+  report('Shift+ArrowRight in a radiogroup of button role="radio": [picked, focused] (left to the browser)', [await s.js(`${q('picked')}.textContent`), await s.focused()], ['0', 'r0']);
+  await s.close();
+}
+{
+  const s = await launch('dialog-cancel');
+  await s.js(`window.seen = null; ${q('d')}.addEventListener('cancel', (e) => { setTimeout(() => { window.seen = { cancelable: e.cancelable, defaultPrevented: e.defaultPrevented }; }); })`);
+  await s.tap('open'); await s.settle();
+  await s.type('inside', { key: 'Escape' }); await s.settle();
+  const after = { open: await s.js(`${q('d')}.open`), status: await s.js(`${q('status')}.textContent`), domCancel: await s.js('window.seen') };
+  report('Escape on a modal dialog whose cancel action calls preventDefault()', after, { open: true, status: 'cancel 1 close 0', domCancel: { cancelable: true, defaultPrevented: true } });
+  await s.close();
+}
+refusal('ToggleEvent.reason, what closed a popover', 'toggle-reason');
+{
+  const s = await launch('link-role');
+  const read = `(() => { const e = ${q('docs')}; return { tag: e.localName, href: e.getAttribute('href'), role: e.getAttribute('role'), axRole: null }; })()`;
+  const off = await s.js(read);
+  report('a link whose href is "" with role="link" aria-disabled="true" (a disabled link): the authored role', off.role, 'link');
+  await s.close();
+}
+refusal('an action that activates a link by id (as a press on it would)', 'link-activate');
+{
+  const s = await launch('link-click');
+  await s.js(`document.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); }, true)`);
+  await s.js(`${q('docs')}.click()`); await s.settle();
+  const scripted = await s.js(`${q('presses')}.textContent`);
+  await s.tap('docs'); await s.settle();
+  report('press on a column around a link: [after the link\'s click() from a script, after a tap on the link]', [scripted, await s.js(`${q('presses')}.textContent`)], ['1', '2']);
+  await s.close();
+}
+{
+  const s = await launch('key-focusable');
+  await s.js(`${q('sel')}.focus()`); await s.settle();
+  report('an element with a key handler and tabindex=-1 (meant to be out of focus while disabled): focusable by script', await s.focused(), 'BODY');
+  await s.close();
+}
+finish();

@@ -1,0 +1,10 @@
+component Repro
+  state text = ""
+  state log = ""
+  action typed(v: string, e: InputEvent)
+    text = v
+    log = `${log}[${v} composing=${e.isComposing}]`
+  view
+    column
+      input value=text input=typed testId="field" aria-label="Name"
+      text log testId="log"

@@ -1,0 +1,16 @@
+component Repro
+  state active = ""
+  state current = ""
+  state shortcut = ""
+  state now = ""
+  state hasChildren = false
+  view
+    column
+      column role="listbox" aria-label="Fruits" tabindex=0 aria-activedescendant=active testId="list"
+        text "Apple" id="apple" role="option" aria-selected=false testId="apple"
+      link href="/" aria-current=current testId="link"
+        text "Home"
+      button "Save" aria-keyshortcuts=shortcut testId="save"
+      text "No value yet" role="slider" aria-label="Volume" aria-valuemin=0 aria-valuemax=100 aria-valuenow=now tabindex=0 testId="slider"
+      column role="tree" aria-label="Files"
+        text "notes.txt" role="treeitem" aria-expanded=hasChildren tabindex=0 testId="leaf"

@@ -1,0 +1,11 @@
+atom mention prefix="@"
+
+component Repro
+  state draft = "hi @ada"
+  state removed = ""
+  action edit(v: string)
+    draft = v
+  action pressed(e: AtomEvent)
+    removed = e.part
+  view
+    textarea value=draft input=edit markup="markdown" atoms="mention" atompress=pressed aria-label="Message"
