@@ -1,0 +1,8 @@
+component Repro
+  state seen = "nothing yet"
+  action down(e: PointerEvent)
+    seen = e.pointerType
+  view
+    column
+      button "Buy" testId="buy" pointerdown=down
+      text seen testId="seen"

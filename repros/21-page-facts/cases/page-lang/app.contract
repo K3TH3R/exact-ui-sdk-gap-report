@@ -1,0 +1,10 @@
+shape TimeFacts
+  locale: string
+  resolvedLocale: string
+
+component Repro
+  resource time = exactTime() as shape TimeFacts
+  view
+    column
+      text time.resolvedLocale testId="resolved"
+      text time.locale testId="locale"

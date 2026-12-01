@@ -11,4 +11,10 @@ const ax = await s.tree(null, { ax: true, limit: 200 });
 const slider = ax.ax.elements.find((e) => e.role === 'slider');
 report('the value Chromium exposes for that slider (tree --ax)', slider?.value ?? null, null);
 await s.close();
+{
+  const f = await launch('field-hints');
+  const attrs = await f.attrs('field', ['spellcheck', 'autocapitalize', 'autocorrect', 'enterkeyhint', 'inputmode']);
+  report('an input whose spellcheck, autocapitalize, autocorrect, enterkeyhint and inputmode are bound to "" (spellcheck="" turns spelling marks on)', attrs, { spellcheck: null, autocapitalize: null, autocorrect: null, enterkeyhint: null, inputmode: null });
+  await f.close();
+}
 finish();

@@ -1,0 +1,11 @@
+routes nav
+  home "/" render=client
+
+component Repro
+  state tone = "default" persist
+  action dark
+    tone = "dark"
+  view
+    column
+      text `Tone: ${tone}` id="tone"
+      button "Dark" id="dark" press=dark

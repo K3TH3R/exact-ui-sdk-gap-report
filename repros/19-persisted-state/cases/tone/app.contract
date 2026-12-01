@@ -1,0 +1,12 @@
+routes nav
+  home "/" render=client
+
+component Repro
+  state tone = "default" persist
+  action pick(next: string)
+    tone = next
+  view
+    column
+      text `Tone: ${tone}` id="tone"
+      button "Dark" id="dark" press=pick("dark")
+      button "Light" id="light" press=pick("light")

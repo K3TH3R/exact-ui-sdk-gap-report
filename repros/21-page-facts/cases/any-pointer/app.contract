@@ -1,0 +1,8 @@
+shape ViewportFacts
+  pointer: string
+  anyPointer: string
+
+component Repro
+  resource viewport = exactViewport() as shape ViewportFacts
+  view
+    text `${viewport.pointer} ${viewport.anyPointer}`

@@ -30,4 +30,14 @@ import { finish, launch, report } from './harness.mjs';
   report('after a tap on the fragment link, the driver still drives the page and it is at #help', after, { ok: true, hash: '#help' });
   await s.close().catch(() => {});
 }
+{
+  const s = await launch('safe-area');
+  await s.prefer({ 'safe-area': '47 0 34 0' });
+  await s.clock('+100');
+  const css = await s.js(`(() => { const d = document.createElement('div'); d.style.paddingTop = 'env(safe-area-inset-top)'; document.body.append(d); const v = getComputedStyle(d).paddingTop; d.remove(); return v; })()`);
+  const read = await s.js(`document.querySelector('[data-testid=insets]').textContent`);
+  console.log(`\n  after the test step prefer safe-area "47 0 34 0" and clock +100: env(safe-area-inset-top) computes ${css}; exactViewport() insets read "${read}"`);
+  report('exactViewport()\'s safe areas follow prefer safe-area', read, '47 0 34 0');
+  await s.close();
+}
 finish();

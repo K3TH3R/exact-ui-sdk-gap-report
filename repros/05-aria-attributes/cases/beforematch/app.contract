@@ -1,0 +1,7 @@
+component Repro
+  state open = false
+  action matched
+    open = true
+  view
+    column beforematch=matched
+      text (open ? "Open" : "Closed")

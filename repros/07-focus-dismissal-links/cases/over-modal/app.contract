@@ -1,0 +1,18 @@
+component Repro
+  state plays = 0
+  state insides = 0
+  action play
+    plays = plays + 1
+  action inside
+    insides = insides + 1
+  action openBoth
+    showModal("d")
+    showPopover("player")
+  view
+    column
+      button "Open" testId="open" press=openBoth
+      dialog id="d" aria-label="Settings" testId="d"
+        button "Inside" testId="inside" press=inside
+      column id="player" popover="manual" testId="player" top="8px" bottom="auto"
+        button "Play" testId="play" press=play
+      text `play ${plays} inside ${insides}` testId="log"

@@ -1,0 +1,8 @@
+component Repro
+  state menus = 0
+  action heard(e: PointerEvent)
+    menus = menus + 1
+  view
+    column
+      button "Hold" testId="hold" contextmenu=heard
+      text `${menus}` testId="menus"

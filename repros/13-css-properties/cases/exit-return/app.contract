@@ -1,0 +1,12 @@
+keyframes leave
+  to opacity=0
+
+component Repro
+  state shown = true
+  action toggle
+    shown = not shown
+  view
+    column
+      button "Toggle" testId="toggle" press=toggle
+      if shown
+        text "Tooltip" testId="tip" -exact-exit-animation="leave 2s linear both"

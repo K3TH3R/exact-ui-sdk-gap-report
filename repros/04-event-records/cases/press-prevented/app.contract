@@ -1,0 +1,6 @@
+component Repro
+  state seen = false
+  action p(e: MouseEvent)
+    seen = e.defaultPrevented
+  view
+    button "B" press=p

@@ -39,6 +39,35 @@ const q = (id) => `document.querySelector('[data-testid=${JSON.stringify(id)}]')
 }
 refusal('ToggleEvent.reason, what closed a popover', 'toggle-reason');
 {
+  const s = await launch('popover-exit');
+  await s.js(`window.exits = []; document.addEventListener('animationstart', (e) => window.exits.push(e.animationName), true)`);
+  const runs = {};
+  for (const [how, act] of [
+    ['Escape', () => s.type('hide', { key: 'Escape' })],
+    ['hidePopover', () => s.tap('hide')],
+    ['an if removing it', () => s.tap('remove')],
+  ]) {
+    await s.tap('open'); await s.settle();
+    await s.js('window.exits = []');
+    await act();
+    runs[how] = await s.js('window.exits.length');
+    await s.settle();
+  }
+  report('exit animationstart events as a popover="auto" with -exact-exit-animation is hidden by Escape, by hidePopover, and removed by an if', runs, { Escape: 1, hidePopover: 1, 'an if removing it': 1 });
+  await s.close();
+}
+{
+  const s = await launch('over-modal');
+  await s.tap('open'); await s.settle();
+  const r = await s.js(`(() => { const r = ${q('play')}.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+  const hit = await s.js(`document.elementFromPoint(${r[0]}, ${r[1]})?.closest('[data-testid]')?.dataset.testid ?? null`);
+  for (const type of ['mousePressed', 'mouseReleased']) await s.carrier.call('Input.dispatchMouseEvent', { type, x: r[0], y: r[1], button: 'left', buttons: type === 'mousePressed' ? 1 : 0, clickCount: 1 });
+  await s.settle();
+  console.log(`\n  a popover="manual" shown after a modal dialog opened, away from it: the element at its Play button's centre is "${hit}"`);
+  report('a mouse click on that Play button: [its presses, the dialog button\'s presses] (no way to keep a player usable over a modal)', await s.js(`${q('log')}.textContent`), 'play 1 inside 0');
+  await s.close();
+}
+{
   const s = await launch('link-role');
   const read = `(() => { const e = ${q('docs')}; return { tag: e.localName, href: e.getAttribute('href'), role: e.getAttribute('role'), axRole: null }; })()`;
   const off = await s.js(read);

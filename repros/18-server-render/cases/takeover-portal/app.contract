@@ -1,0 +1,18 @@
+routes nav
+  home "/" render=request
+
+component Repro
+  state stop = 0
+  state docked = true
+  action pick(n: number)
+    stop = n
+  view
+    column
+      input id="name" aria-label="Name" value=""
+      row role="grid" aria-label="Seats"
+        row role="row"
+          for n in [0, 1, 2, 3] key=n
+            text `${n}` id=`seat-${n}` role="gridcell" tabindex=(n == stop ? 0 : -1) press=pick(n)
+      box id="dock" width=200 height=40
+      column portal=(docked ? "dock" : "")
+        text "Docked"

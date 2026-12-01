@@ -16,6 +16,7 @@ refusal("indexOf with a start offset", 'indexof-from');
 refusal("sqrt", 'sqrt');
 refusal("cbrt", 'cbrt');
 refusal("atan2", 'atan2');
+refusal("exp", 'exp');
 refusal("a recursive shape (an item holding its children)", 'recursive-shape');
 refusal("a fold over a list (reduce)", 'fold');
 finish();

@@ -1,0 +1,18 @@
+component Repro
+  state width = 120
+  action take(next: number)
+    width = next > 200 ? width : next
+  view
+    Sizer(width=width, onResize=take)
+
+component Sizer
+  props
+    width: number
+    onResize: action
+  state said = ""
+  action grow
+    said = onResize(width + 10) ? "taken" : "refused"
+  view
+    column
+      button "Grow" press=grow
+      text said

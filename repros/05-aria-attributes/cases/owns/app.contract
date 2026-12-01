@@ -1,0 +1,6 @@
+component Repro
+  view
+    column
+      column role="list" aria-label="Done" aria-owns="card-1"
+        text "Done"
+      text "First" id="card-1" role="listitem"

@@ -1,0 +1,9 @@
+component Repro
+  state presses = 0
+  action go
+    presses = presses + 1
+  view
+    column
+      button "Plain button" testId="plain"
+      button "Palette" aria-keyshortcuts="Control+K" press=go
+      text `${presses}` testId="presses"

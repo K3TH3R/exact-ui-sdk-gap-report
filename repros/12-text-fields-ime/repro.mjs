@@ -1,4 +1,4 @@
-import { finish, launch, report } from './harness.mjs';
+import { finish, launch, refusal, report } from './harness.mjs';
 
 const text = (id) => `document.querySelector('[data-testid=${JSON.stringify(id)}]').textContent`;
 const value = (id) => `document.querySelector('[data-testid=${JSON.stringify(id)}]').value`;
@@ -33,4 +33,5 @@ const value = (id) => `document.querySelector('[data-testid=${JSON.stringify(id)
   report('both answer with a frame rather than "unavailable"', answers.map((a) => a !== 'unavailable'), [true, true]);
   await s.close();
 }
+refusal('KeyboardEvent.keyCode, to tell the key that ends a composition in Safari (key code 229, isComposing false)', 'key-code');
 finish();

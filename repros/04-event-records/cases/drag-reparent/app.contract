@@ -1,0 +1,26 @@
+component Repro
+  state moved = false
+  state downs = 0
+  state ups = 0
+  state cancels = 0
+  action down(e: PointerEvent)
+    downs = downs + 1
+  action move(e: PointerEvent)
+    if downs > ups + cancels
+      moved = true
+  action up(e: PointerEvent)
+    ups = ups + 1
+  action cancel(e: PointerEvent)
+    cancels = cancels + 1
+  view
+    column gap=8
+      row gap=8
+        column role="list" aria-label="To do" width=200 height=120 testId="todo"
+          for k in (moved ? [] : ["card"]) key=k
+            column role="listitem" width=160 height=60 testId="card" pointerdown=down pointermove=move pointerup=up pointercancel=cancel
+              text "Card"
+        column role="list" aria-label="Done" width=200 height=120 testId="done"
+          for k in (moved ? ["card"] : []) key=k
+            column role="listitem" width=160 height=60 testId="card" pointerdown=down pointermove=move pointerup=up pointercancel=cancel
+              text "Card"
+      text `down ${downs} up ${ups} cancel ${cancels}` testId="log"

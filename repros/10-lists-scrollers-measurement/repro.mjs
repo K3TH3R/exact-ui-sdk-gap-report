@@ -54,4 +54,12 @@ refusal('scrollIntoView on a virtualized list whose id is a prop of the componen
   else console.log('  (install Playwright WebKit in the Exact checkout to run the WebKit half: bunx playwright install webkit)');
   await s.close();
 }
+{
+  const s = await launch('scroll-document');
+  await s.tap('go'); await s.settle();
+  const doc = await s.js('document.scrollingElement.scrollTop');
+  console.log(`\n  scrollBy("page", 0, 200) on the root column of a page the document scrolls: document scrollTop ${doc}, the column's own ${await s.js(`document.querySelector('[data-testid=page]').scrollTop`)}`);
+  report('the page scrolls by 200 (scrollBy takes a scroller id, and no id names the document)', doc, 200);
+  await s.close();
+}
 finish();

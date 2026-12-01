@@ -1,0 +1,22 @@
+component Repro
+  state alt = 0
+  state esc = 0
+  state slash = 0
+  state ctrl = 0
+  action a
+    alt = alt + 1
+  action e
+    esc = esc + 1
+  action s
+    slash = slash + 1
+  action c
+    ctrl = ctrl + 1
+  view
+    column
+      input value="" aria-label="Search" testId="field"
+      button "Plain button" testId="plain"
+      button "New" aria-keyshortcuts="Alt+N" press=a
+      button "Close" aria-keyshortcuts="Escape" press=e
+      button "Find" aria-keyshortcuts="/" press=s
+      button "Palette" aria-keyshortcuts="Control+K" press=c
+      text `${alt} ${esc} ${slash} ${ctrl}` testId="counts"

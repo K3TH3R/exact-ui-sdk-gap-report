@@ -1,0 +1,10 @@
+shape Insets
+  safeAreaTop: number
+  safeAreaRight: number
+  safeAreaBottom: number
+  safeAreaLeft: number
+
+component Repro
+  resource viewport = exactViewport() as shape Insets
+  view
+    text `${viewport.safeAreaTop} ${viewport.safeAreaRight} ${viewport.safeAreaBottom} ${viewport.safeAreaLeft}` testId="insets"

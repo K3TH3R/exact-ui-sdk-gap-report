@@ -1,0 +1,8 @@
+component Repro
+  action down
+    scrollBy("page", 0, 200)
+  view
+    column id="page" testId="page"
+      button "Scroll down" testId="go" press=down
+      column height=3000
+        text "spacer"

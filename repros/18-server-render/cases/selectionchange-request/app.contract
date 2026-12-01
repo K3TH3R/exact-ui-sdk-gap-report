@@ -1,0 +1,9 @@
+routes nav
+  home "/" render=request
+
+component Repro
+  state caret = 0
+  action moved(e: InputEvent)
+    caret = e.selectionStart
+  view
+    input id="city" aria-label="City" value="Paris" selectionchange=moved

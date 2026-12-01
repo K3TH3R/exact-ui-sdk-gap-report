@@ -1,0 +1,14 @@
+component Repro
+  state page = 0
+  state popup = 0
+  action onPage
+    page = page + 1
+  action onPopup
+    popup = popup + 1
+  view
+    column
+      button "Page palette" aria-keyshortcuts="Control+K" press=onPage
+      button "Open" testId="open" command="show-popover" commandfor="pop"
+      column id="pop" popover="auto" testId="pop"
+        button "Popup palette" aria-keyshortcuts="Control+K" press=onPopup testId="inner"
+      text `page ${page} popup ${popup}` testId="counts"

@@ -1,0 +1,4 @@
+component Repro
+  state theme = "system" persist cookie
+  view
+    text theme

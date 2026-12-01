@@ -1,0 +1,16 @@
+keyframes leave
+  to opacity=0
+
+component Repro
+  state shown = true
+  action hide
+    hidePopover("pop")
+  action remove
+    shown = false
+  view
+    column
+      button "Open" testId="open" command="toggle-popover" commandfor="pop"
+      if shown
+        column id="pop" testId="pop" popover="auto" -exact-exit-animation="leave 400ms ease-in both"
+          button "Hide" testId="hide" press=hide
+          button "Remove" testId="remove" press=remove

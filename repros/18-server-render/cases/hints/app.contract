@@ -1,0 +1,10 @@
+routes nav
+  home "/" render=request
+
+shape Facts
+  prefersColorScheme: string
+
+component Repro
+  resource viewport = exactViewport() as shape Facts
+  view
+    text `scheme ${viewport.prefersColorScheme}` testId="scheme"

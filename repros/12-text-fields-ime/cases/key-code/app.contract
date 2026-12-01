@@ -1,0 +1,6 @@
+component Repro
+  state ending = false
+  action k(name: string, e: KeyboardEvent)
+    ending = e.keyCode == 229
+  view
+    input value="" aria-label="Name" key=k

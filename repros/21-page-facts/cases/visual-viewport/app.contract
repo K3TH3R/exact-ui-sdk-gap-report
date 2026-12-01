@@ -1,0 +1,8 @@
+shape ViewportFacts
+  keyboardHeight: number
+  visualViewportOffsetTop: number
+
+component Repro
+  resource viewport = exactViewport() as shape ViewportFacts
+  view
+    text `${viewport.keyboardHeight} ${viewport.visualViewportOffsetTop}`

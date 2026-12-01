@@ -1,0 +1,8 @@
+shape TimeFacts
+  resolvedLocale: string
+  direction: string
+
+component Repro
+  resource time = exactTime() as shape TimeFacts
+  view
+    text time.direction

@@ -1,0 +1,6 @@
+fn isArrow(e: KeyboardEvent): bool = e.key == "ArrowLeft" or e.key == "ArrowRight"
+
+component Repro
+  derive replayed = isArrow(KeyboardEvent(key="ArrowLeft", shiftKey=false, ctrlKey=false, altKey=false, metaKey=false, code="ArrowLeft", repeat=false, isComposing=false))
+  view
+    text `${replayed}`

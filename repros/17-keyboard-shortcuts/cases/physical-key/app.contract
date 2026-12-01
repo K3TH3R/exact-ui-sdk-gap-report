@@ -1,0 +1,17 @@
+component Repro
+  state shift1 = 0
+  state altN = 0
+  state ctrlN = 0
+  action one
+    shift1 = shift1 + 1
+  action alt
+    altN = altN + 1
+  action ctrl
+    ctrlN = ctrlN + 1
+  view
+    column
+      button "Plain button" testId="plain"
+      button "First tab" aria-keyshortcuts="Shift+1" press=one
+      button "New" aria-keyshortcuts="Alt+N" press=alt
+      button "Next" aria-keyshortcuts="Control+N" press=ctrl
+      text `${shift1} ${altN} ${ctrlN}` testId="counts"

@@ -1,0 +1,7 @@
+component Repro
+  state primary = true
+  action down(e: PointerEvent)
+    primary = e.isPrimary
+  view
+    column pointerdown=down width=100 height=100
+      text "pad"

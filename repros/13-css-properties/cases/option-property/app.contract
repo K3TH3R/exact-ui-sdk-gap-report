@@ -1,0 +1,8 @@
+component Repro
+  state open = false
+  view
+    column
+      column --zoom=(open ? some(1.5) : none)
+        text "a custom property takes an option"
+      column top=(open ? some("3px") : none)
+        text "a CSS property does not"

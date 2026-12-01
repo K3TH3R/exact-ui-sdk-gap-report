@@ -1,0 +1,5 @@
+use Disclosure from "disclosurelib"
+
+component Repro
+  view
+    Disclosure(label="Details")

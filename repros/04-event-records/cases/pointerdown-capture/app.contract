@@ -1,0 +1,11 @@
+component Repro
+  state outer = 0
+  action inner(e: PointerEvent)
+    stopPropagation()
+  action heard(e: PointerEvent)
+    outer = outer + 1
+  view
+    column pointerdowncapture=heard
+      column pointerdown=inner width=100 height=100
+        text "segment"
+      text `${outer}`

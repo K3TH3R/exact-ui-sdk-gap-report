@@ -1,0 +1,4 @@
+component Repro
+  state theme = "system" persist key="theme"
+  view
+    text theme

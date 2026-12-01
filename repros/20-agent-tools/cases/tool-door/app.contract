@@ -1,0 +1,8 @@
+component Repro
+  state pin = ""
+  tool setPin writes "Set the PIN." = setPin
+  action setPin(next: string)
+    if toolDoor() != "web"
+      pin = next
+  view
+    text pin

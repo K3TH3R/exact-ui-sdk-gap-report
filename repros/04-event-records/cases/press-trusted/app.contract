@@ -1,0 +1,6 @@
+component Repro
+  state scripted = false
+  action p(e: MouseEvent)
+    scripted = not e.isTrusted
+  view
+    button "B" press=p
