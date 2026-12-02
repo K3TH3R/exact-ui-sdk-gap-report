@@ -2,11 +2,9 @@ import { finish, launch, refusal, report } from './harness.mjs';
 
 const control = refusal('control: the fields the event records have today', 'control');
 if (!control.ok) throw new Error('the control case should build');
-refusal('KeyboardEvent.selectionStart, read in a field key handler', 'key-selection');
 refusal('KeyboardEvent.defaultPrevented', 'key-prevented');
 refusal('KeyboardEvent.getModifierState("CapsLock")', 'key-capslock');
 refusal('KeyboardEvent.target, the element the key came from', 'key-target');
-refusal('KeyboardEvent.direction, the inherited writing direction', 'key-direction');
 refusal('MouseEvent.detail on press (0 for a press with no pointer)', 'press-detail');
 refusal('MouseEvent.pointerType on press', 'press-pointertype');
 refusal('a PointerEvent payload on hover=', 'hover-payload');
@@ -16,7 +14,6 @@ refusal('PointerEvent.width and height, a pointer assistive technology makes up 
 refusal('PointerEvent.isPrimary', 'pointer-primary');
 refusal('MouseEvent.isTrusted on press, a script\'s click() against a person\'s', 'press-trusted');
 refusal('MouseEvent.defaultPrevented on press', 'press-prevented');
-refusal('a capture-phase pointerdown handler, as keycapture is for keydown', 'pointerdown-capture');
 refusal('a KeyboardEvent record built from its fields, to call a function that takes one', 'key-record');
 
 {

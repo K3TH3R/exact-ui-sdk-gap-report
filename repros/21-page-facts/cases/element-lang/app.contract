@@ -1,8 +1,0 @@
-component Repro
-  state seen = ""
-  action read
-    seen = langOf("section")
-  view
-    column lang="fr" id="section"
-      button "Read" press=read
-      text seen

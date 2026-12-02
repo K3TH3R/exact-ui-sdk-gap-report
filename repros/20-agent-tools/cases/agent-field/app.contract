@@ -1,6 +1,0 @@
-component Repro
-  state byAgent = false
-  action down(e: PointerEvent)
-    byAgent = e.agent
-  view
-    button "Buy" pointerdown=down

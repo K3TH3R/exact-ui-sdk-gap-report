@@ -1,9 +1,0 @@
-component Repro
-  state why = ""
-  action toggled(e: ToggleEvent)
-    why = e.reason
-  view
-    column
-      button "Open" testId="open" command="toggle-popover" commandfor="pop"
-      column id="pop" popover="auto" toggle=toggled
-        text "Hello"

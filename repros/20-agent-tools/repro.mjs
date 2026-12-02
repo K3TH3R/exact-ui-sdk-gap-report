@@ -1,4 +1,4 @@
-import { finish, launch, refusal, report } from './harness.mjs';
+import { finish, launch, report } from './harness.mjs';
 
 {
   const s = await launch('agent-tap');
@@ -9,6 +9,4 @@ import { finish, launch, refusal, report } from './harness.mjs';
   report('an action can tell that Exact\'s agent made the press', seen === 'agent', true);
   await s.close();
 }
-refusal('a field on the event record that says the agent made it', 'agent-field');
-refusal('a tool\'s action reading the door that called it (agent, web, apple, android)', 'tool-door');
 finish();

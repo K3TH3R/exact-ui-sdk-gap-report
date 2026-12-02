@@ -1,6 +1,0 @@
-component Repro
-  state at = 0
-  action k(name: string, e: KeyboardEvent)
-    at = e.selectionStart
-  view
-    input id="f" value="" key=k

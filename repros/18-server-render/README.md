@@ -1,4 +1,4 @@
-# Rendering on the server: a `selectionchange=` handler, a `portal`, the takeover's tab stops, the colour-scheme hint, cookies and persisted state
+# Rendering on the server: a `selectionchange=` handler, a `portal`, the takeover's tab stops, the colour-scheme hint and persisted state
 
 A standalone reproduction for Expo Exact. It needs Bun and a checkout of https://github.com/expo/exact that has run `bun scripts/exact.mjs setup` once (which installs the Playwright Chromium this repro also uses).
 

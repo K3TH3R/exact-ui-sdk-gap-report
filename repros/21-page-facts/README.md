@@ -1,4 +1,4 @@
-# Page facts: the page's and an element's language, the document's direction, a canonical language tag, every pointer and the visual viewport
+# Page facts: the page's language
 
 A standalone reproduction for Expo Exact. It needs Bun and a checkout of https://github.com/expo/exact that has run `bun scripts/exact.mjs setup` once.
 

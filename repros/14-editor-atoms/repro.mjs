@@ -25,5 +25,4 @@ const caretOffset = `(() => { const f = ${field}; const sel = getSelection(); if
 }
 refusal('a field whose atoms are its only markup (atoms without markup="markdown")', 'plain-field');
 refusal('an atom read as text with its name (role="text")', 'role-text');
-refusal('which part of an atom a press reached (a remove button on a token)', 'atom-part');
 finish();

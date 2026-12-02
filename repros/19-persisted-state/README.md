@@ -1,4 +1,4 @@
-# Persisted state: the initial value kept at mount, one key for every app on an origin, two tabs that write at once, and a cookie or a named key
+# Persisted state: the initial value kept at mount, one key for every app on an origin, and two tabs that write at once
 
 A standalone reproduction for Expo Exact. It needs Bun and a checkout of https://github.com/expo/exact that has run `bun scripts/exact.mjs setup` once (which installs the Playwright Chromium this repro uses).
 

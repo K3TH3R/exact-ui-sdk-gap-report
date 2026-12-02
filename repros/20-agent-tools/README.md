@@ -1,4 +1,4 @@
-# Agents: an event the agent made, and the door that called a tool
+# Agents: an event the agent made
 
 A standalone reproduction for Expo Exact. It needs Bun and a checkout of https://github.com/expo/exact that has run `bun scripts/exact.mjs setup` once.
 

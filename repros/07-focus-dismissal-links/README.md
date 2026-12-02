@@ -1,4 +1,4 @@
-# Focus, dismissal and links: `preventScroll`, `focusout` without IDs, refusable dialog `cancel`, close reasons, and links a widget can activate or hear
+# Focus, dismissal and links: `preventScroll`, `focusout` without IDs, refusable dialog `cancel`, popover exits, and links a widget can activate or hear
 
 A standalone reproduction for Expo Exact. It needs Bun and a checkout of https://github.com/expo/exact that has run `bun scripts/exact.mjs setup` once.
 

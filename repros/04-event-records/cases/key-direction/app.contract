@@ -1,7 +1,0 @@
-component Repro
-  state dir = ""
-  action k(name: string, e: KeyboardEvent)
-    dir = e.direction
-  view
-    column direction="rtl" key=k
-      button "B"

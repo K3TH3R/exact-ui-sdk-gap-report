@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { build, exact, finish, refusal, report } from './harness.mjs';
+import { build, exact, finish, report } from './harness.mjs';
 
 const built = build('tone');
 if (!built.ok) throw new Error(`case tone did not build:\n${built.output}`);
@@ -64,6 +64,4 @@ try {
   await browser.close();
   child.kill();
 }
-refusal('a persisted state kept in a cookie the app\'s server reads', 'cookie');
-refusal('a persisted state kept under a key the app names', 'named-key');
 finish();

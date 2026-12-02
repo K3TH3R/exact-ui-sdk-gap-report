@@ -1,4 +1,0 @@
-component Repro
-  state tag = "iw-il"
-  view
-    text canonicalLocale(tag)

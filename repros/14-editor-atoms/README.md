@@ -1,4 +1,4 @@
-# Markdown editor atoms: a face update puts the caret at the start, and token fields need a plain field, a text role and pressable parts
+# Markdown editor atoms: a face update puts the caret at the start, and token fields need a plain field and a text role
 
 A standalone reproduction for Expo Exact. It needs Bun and a checkout of https://github.com/expo/exact that has run `bun scripts/exact.mjs setup` once.
 

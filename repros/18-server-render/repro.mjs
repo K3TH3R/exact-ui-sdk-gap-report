@@ -92,12 +92,9 @@ for (const caseName of ['takeover', 'takeover-portal']) {
 {
   const page = await serverRender('hints');
   const { sitePages } = await renderMjs();
-  const asked = [];
-  const site = await sitePages(dist(build('hints').dir))(null, '/', (name) => { asked.push(name); return name === 'cookie' ? 'theme=dark' : undefined; });
+  const site = await sitePages(dist(build('hints').dir))(null, '/', () => undefined);
   console.log(`\n  a render=request page that reads exactViewport().prefersColorScheme: accept-ch "${page.headers['accept-ch']}", critical-ch ${JSON.stringify(page.headers['critical-ch'] ?? null)}; sitePages keeps ${JSON.stringify(Object.keys(site).filter((k) => k !== 'html'))}; the first visit, with no hint, renders "${/scheme \w+/.exec(page.html)?.[0]}"`);
   report('the page asks for the colour-scheme hint with Critical-CH, so a first visit is retried with it', /Sec-CH-Prefers-Color-Scheme/i.test(page.headers['critical-ch'] ?? ''), true);
-  console.log(`\n  the request headers sitePages hands the render: ${JSON.stringify([...new Set(asked)])}`);
-  report('the server\'s render of a request can read the request\'s Cookie header', asked.includes('cookie'), true);
   const { createServer } = await import('node:http');
   const { chromium } = await import(pathToFileURL(join(exact, 'node_modules/playwright-core/index.mjs')).href);
   const browser = await chromium.launch();
