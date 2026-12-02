@@ -13,7 +13,7 @@
 3. **Two tabs that write before either hears the other each take the other's value.** `peer` (`persist.js:63–75`) revives the storage event's `newValue` rather than reading the store again. Tab A chose dark and tab B light at once: A ended on light and B on dark, while the store held dark.
 4. **A write that fails is logged, and the app hears nothing.** With `setItem` throwing, the page shows the chosen value while the store keeps the old one, and no value or event tells an action.
 
-Two related requests for what Exact has no form of, so they have no repro case. `persist` takes no word after it (`contract/syntax/src/parser/names.rs:191–193`):
+Two related requests for what Exact has no form of, so they have no repro case. `persist` takes only `window` after it, which keeps the value for the window that saved it (`contract/syntax/src/parser/names.rs:191–213`):
 
 - **Exact has no way for an app to name a persisted state's key.** The port's storage helpers need it to share a key another script writes, as upstream's do.
 - **Exact has no cookie-backed `persist`.** The port needs it so a preference reaches a server's render, as upstream's cookie storage does. Reading cookies in the request render at all is design request 3 in [22-design-requests.md](22-design-requests.md).
